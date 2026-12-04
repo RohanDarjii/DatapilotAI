@@ -2,7 +2,7 @@
 
 **Turn your data into decisions.** DataPilot AI is a planned, privacy-first web application for importing and cleaning datasets, asking analytical questions, running SQL, building visualizations and dashboards, and eventually training local statistical and machine-learning models. Individuals and organizations use authenticated workspaces while analytical data stays on the user's device by default.
 
-**Current status:** The repository contains a static Next.js foundation with a marketing page and a non-functional workspace placeholder. Authentication, datasets, analytics, AI, database migrations, and cloud services have not been implemented or provisioned.
+**Current status:** The repository contains a responsive landing page based on the DataPilot AI Google Stitch reference, plus static workspace and disabled authentication previews. The landing page's sales examples are synthetic and precomputed; switching examples does not run analytics. Authentication, datasets, analytics, AI, database migrations, and cloud services have not been implemented or provisioned.
 
 ## Product and architecture
 
@@ -29,7 +29,7 @@ The cloud control plane does not store raw datasets, analytical results, prompts
 | Later features | Dashboard layout, report/PDF/PPTX export, protected backups, statistical and ML libraries | R2/R3 |
 | Verification | Vitest, Playwright, Supabase RLS tests, browser privacy/security tests, device benchmarks | Each relevant phase |
 
-The scaffold installs only Next.js, React, Tailwind, lint/format tools, and basic test tooling. The remaining packages are candidates, not installed or compatibility-approved versions. Exact packages, model artifacts, licenses, and browser limits must pass R0 feasibility checks before adoption. The deployment target has no Next.js runtime server, so authenticated work will use the browser and Supabase rather than Server Actions or runtime Next.js routes.
+The scaffold installs Next.js, React, Tailwind, self-hosted Manrope and Inter fonts, lint/format tools, and basic test tooling. The remaining packages are candidates, not installed or compatibility-approved versions. Exact packages, model artifacts, licenses, and browser limits must pass R0 feasibility checks before adoption. The deployment target has no Next.js runtime server, so authenticated work will use the browser and Supabase rather than Server Actions or runtime Next.js routes.
 
 ## Local setup
 
@@ -40,7 +40,9 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The `/app/` page is a public placeholder and exposes no projects or analytical tools. It will require authentication when the R1 identity phase is implemented.
+Open `http://localhost:3000`. The `/app/` page is a public placeholder and exposes no projects or analytical tools; the functional workspace will require authentication in R1. `/login/`, `/register/`, and `/forgot-password/` contain disabled previews and send no credentials.
+
+The UI uses CSS design tokens for the approved midnight navy, indigo, periwinkle, and ice-white palette. Manrope is used for display typography and Inter for interface text. The language and theme selectors are local UI preferences; they do not represent a cloud account setting. The English/German dictionaries cover the current foundation, with landing-specific copy owned by the marketing feature. The landing page follows Stitch project `projects/6114897738600384584`, screen `node_12863197901593603558`, without bundling its CDN scripts or claiming that planned features are live.
 
 No environment variables are needed to view the scaffold. Before a future Supabase integration, copy `.env.example` to `.env.local` and supply only the public Supabase URL and publishable key. `.env.local` is ignored by Git. `src/platform/config/public-env.ts` validates those values when the future adapter loads them. Never put service-role keys, SMTP secrets, auth tokens, or user AI keys in `NEXT_PUBLIC_*` variables.
 

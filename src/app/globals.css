@@ -1,12 +1,128 @@
 @import 'tailwindcss';
 
 :root {
+  --brand-midnight: #19243b;
+  --brand-indigo: #4f46b5;
+  --brand-periwinkle: #a5b4fc;
+  --brand-ice: #f8f9fc;
+
+  --app-background: var(--brand-ice);
+  --app-foreground: var(--brand-midnight);
+  --app-surface: #ffffff;
+  --app-surface-soft: #f0f2f9;
+  --app-border: #dce1eb;
+  --app-muted: #596579;
+  --app-primary: var(--brand-indigo);
+  --app-primary-foreground: #ffffff;
+  --app-accent: #eef0fa;
+  --app-accent-foreground: #30317f;
+  --app-danger: #a4263c;
+  --app-positive: #16856a;
+  --app-chart-muted: #a5b4fc;
+  --app-lavender: #eef0fa;
   color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --app-background: #0e1629;
+  --app-foreground: #f8f9fc;
+  --app-surface: #101827;
+  --app-surface-soft: #19243b;
+  --app-border: #324057;
+  --app-muted: #aeb8cb;
+  --app-primary: var(--brand-periwinkle);
+  --app-primary-foreground: #111a2f;
+  --app-accent: #303b61;
+  --app-accent-foreground: #eef0ff;
+  --app-danger: #ffb1bd;
+  --app-positive: #70d7bd;
+  --app-chart-muted: #6878cc;
+  --app-lavender: #202b46;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --app-background: #0e1629;
+    --app-foreground: #f8f9fc;
+    --app-surface: #101827;
+    --app-surface-soft: #19243b;
+    --app-border: #324057;
+    --app-muted: #aeb8cb;
+    --app-primary: var(--brand-periwinkle);
+    --app-primary-foreground: #111a2f;
+    --app-accent: #303b61;
+    --app-accent-foreground: #eef0ff;
+    --app-danger: #ffb1bd;
+    --app-positive: #70d7bd;
+    --app-chart-muted: #6878cc;
+    --app-lavender: #202b46;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-background: var(--app-background);
+  --color-foreground: var(--app-foreground);
+  --color-surface: var(--app-surface);
+  --color-surface-soft: var(--app-surface-soft);
+  --color-border: var(--app-border);
+  --color-muted: var(--app-muted);
+  --color-primary: var(--app-primary);
+  --color-primary-foreground: var(--app-primary-foreground);
+  --color-accent: var(--app-accent);
+  --color-accent-foreground: var(--app-accent-foreground);
+  --color-danger: var(--app-danger);
+  --color-periwinkle: var(--brand-periwinkle);
+  --font-sans: 'Inter Variable', Inter, Arial, sans-serif;
+  --font-display: 'Manrope Variable', Manrope, Arial, sans-serif;
 }
 
 body {
   margin: 0;
-  background: #f8fafc;
-  color: #0f172a;
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--app-background);
+  color: var(--app-foreground);
+  font-family: var(--font-sans);
+}
+
+.analytical-grid {
+  background-image:
+    linear-gradient(to right, rgb(25 36 59 / 3.5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(25 36 59 / 3.5%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+:root[data-theme='dark'] .analytical-grid {
+  background-image:
+    linear-gradient(to right, rgb(165 180 252 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(165 180 252 / 5%) 1px, transparent 1px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .analytical-grid {
+    background-image:
+      linear-gradient(to right, rgb(165 180 252 / 5%) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(165 180 252 / 5%) 1px, transparent 1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: var(--brand-periwinkle);
+  color: var(--brand-midnight);
 }
